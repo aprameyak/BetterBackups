@@ -4,8 +4,7 @@ import { backups, users, idempotencyKeys } from '../db/schema.js';
 import { logger } from '../config/logger.js';
 import { NotFoundError, ValidationError } from '../utils/errors.js';
 import { v4 as uuidv4 } from 'uuid';
-import { getIdempotencyKey, isValidIdempotencyKey } from '../utils/idempotency.js';
-import { kmsService } from './kms.js';
+import { isValidIdempotencyKey } from '../utils/idempotency.js';
 import type { BackupStatus } from '../types/index.js';
 
 /**
@@ -46,9 +45,11 @@ export async function createBackup(
     if (existing.length > 0 && existing[0].response) {
       logger.info({ userId, idempotencyKey }, 'Idempotent request - returning cached response');
       // Return the cached backup ID from response
-      const cachedBackupId = existing[0].response.backupId;
-      const [backup] = await db.select().from(backups).where(eq(backups.id, cachedBackupId)).limit(1);
-      if (backup) return backup;
+      const response = existing[0].response as { backupId?: string };
+      if (response.backupId) {
+        const [backup] = await db.select().from(backups).where(eq(backups.id, response.backupId)).limit(1);
+        if (backup) return backup;
+      }
     }
   }
 

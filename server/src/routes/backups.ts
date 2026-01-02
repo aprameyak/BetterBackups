@@ -9,8 +9,6 @@ import {
 import { z } from 'zod';
 import * as backupService from '../services/backup.js';
 import * as userService from '../services/user.js';
-import { logger } from '../config/logger.js';
-import { NotFoundError } from '../utils/errors.js';
 import { getIdempotencyKey } from '../utils/idempotency.js';
 
 const router = Router();
@@ -29,10 +27,10 @@ router.get(
       const user = await userService.getUserByClerkId(userId);
       
       const result = await backupService.listBackups(user.id, {
-        page: req.query.page as number,
-        limit: req.query.limit as number,
+        page: typeof req.query.page === 'string' ? parseInt(req.query.page, 10) : req.query.page as number,
+        limit: typeof req.query.limit === 'string' ? parseInt(req.query.limit, 10) : req.query.limit as number,
         status: req.query.status as any,
-        folderName: req.query.folderName as string,
+        folderName: typeof req.query.folderName === 'string' ? req.query.folderName : undefined,
       });
 
       res.json({
@@ -118,12 +116,13 @@ router.post(
       const backup = await backupService.getBackupById(backupId, user.id);
       
       if (backup.status !== 'completed') {
-        return res.status(400).json({
+        res.status(400).json({
           error: {
             message: 'Backup is not completed and cannot be restored',
             code: 'INVALID_BACKUP_STATUS',
           },
         });
+        return;
       }
 
       // TODO: Implement actual restore logic
