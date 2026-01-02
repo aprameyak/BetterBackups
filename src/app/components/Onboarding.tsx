@@ -2,32 +2,41 @@ import { useState } from 'react';
 import { FolderPlus, Clock, DollarSign, Check, Upload, X, Folder } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { Checkbox } from './ui/checkbox';
+import { onboardingService } from '../../lib/api-services.js';
+import type { Folder } from '../../lib/api-services.js';
 
 interface OnboardingProps {
   onComplete: () => void;
 }
 
-interface SelectedFolder {
-  name: string;
-  path: string;
-  size?: string;
-}
-
 export default function Onboarding({ onComplete }: OnboardingProps) {
   const [step, setStep] = useState(1);
-  const [selectedFolders, setSelectedFolders] = useState<SelectedFolder[]>([]);
-  const [frequency, setFrequency] = useState('daily');
-  const [budget, setBudget] = useState('balanced');
+  const [selectedFolders, setSelectedFolders] = useState<Folder[]>([]);
+  const [frequency, setFrequency] = useState<'daily' | 'weekly' | 'realtime'>('daily');
+  const [budget, setBudget] = useState<'cheapest' | 'balanced' | 'fastest'>('balanced');
   const [isDragging, setIsDragging] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const suggestedFolders = ['Documents', 'Photos', 'Videos', 'Music', 'Projects', 'Downloads'];
-  
-  const handleNext = () => {
+  const handleNext = async () => {
     if (step < 3) {
       setStep(step + 1);
     } else {
-      onComplete();
+      // Complete onboarding
+      setLoading(true);
+      setError(null);
+      
+      try {
+        await onboardingService.complete({
+          folders: selectedFolders,
+          frequency,
+          budgetPreference: budget,
+        });
+        onComplete();
+      } catch (err: any) {
+        setError(err.message || 'Failed to complete onboarding');
+        setLoading(false);
+      }
     }
   };
 
@@ -35,7 +44,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     const files = event.target.files;
     if (!files) return;
 
-    const newFolders: SelectedFolder[] = [];
+    const newFolders: Folder[] = [];
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
       // Extract folder name from file path
@@ -73,7 +82,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     const items = e.dataTransfer.items;
     if (!items) return;
 
-    const newFolders: SelectedFolder[] = [];
+    const newFolders: Folder[] = [];
     
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
@@ -98,12 +107,6 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
     setSelectedFolders(selectedFolders.filter(f => f.name !== folderName));
   };
 
-  const addSuggestedFolder = (folder: string) => {
-    if (!selectedFolders.find(f => f.name === folder)) {
-      setSelectedFolders([...selectedFolders, { name: folder, path: `/${folder}` }]);
-    }
-  };
-
   const formatFileSize = (bytes: number): string => {
     if (bytes < 1024) return bytes + ' B';
     if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
@@ -125,6 +128,12 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
             />
           ))}
         </div>
+
+        {error && (
+          <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl text-red-600">
+            {error}
+          </div>
+        )}
 
         {/* Step 1: Choose Folders */}
         {step === 1 && (
@@ -226,7 +235,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               ].map((option) => (
                 <button
                   key={option.value}
-                  onClick={() => setFrequency(option.value)}
+                  onClick={() => setFrequency(option.value as any)}
                   className={`w-full p-5 rounded-2xl border-2 transition-all text-left ${
                     frequency === option.value
                       ? 'border-green-500 bg-green-50'
@@ -269,7 +278,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               ].map((option) => (
                 <button
                   key={option.value}
-                  onClick={() => setBudget(option.value)}
+                  onClick={() => setBudget(option.value as any)}
                   className={`w-full p-5 rounded-2xl border-2 transition-all text-left ${
                     budget === option.value
                       ? 'border-purple-500 bg-purple-50'
@@ -298,6 +307,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
               variant="outline"
               onClick={() => setStep(step - 1)}
               className="rounded-full px-6"
+              disabled={loading}
             >
               Back
             </Button>
@@ -305,9 +315,9 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
           <Button
             onClick={handleNext}
             className="flex-1 rounded-full bg-blue-600 hover:bg-blue-700"
-            disabled={step === 1 && selectedFolders.length === 0}
+            disabled={(step === 1 && selectedFolders.length === 0) || loading}
           >
-            {step === 3 ? "Let's go!" : 'Continue'}
+            {loading ? 'Saving...' : step === 3 ? "Let's go!" : 'Continue'}
           </Button>
         </div>
       </Card>
