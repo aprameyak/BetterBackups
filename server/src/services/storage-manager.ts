@@ -1,8 +1,8 @@
-import * as cloudCredentialsService from './cloud-credentials.js';
-import { createStorageAdapter, getProviderPricing, getSupportedProviders } from './storage/index.js';
-import type { StorageAdapter } from './storage/base.js';
-import type { CloudProvider } from '../types/index.js';
-import { logger } from '../config/logger.js';
+import * as cloudCredentialsService from './cloud-credentials';
+import { createStorageAdapter, getProviderPricing, getSupportedProviders } from './storage/index';
+import type { StorageAdapter } from './storage/base';
+import type { CloudProvider } from '../types/index';
+import { logger } from '../config/logger';
 
 /**
  * Storage Manager - manages user's cloud storage adapters

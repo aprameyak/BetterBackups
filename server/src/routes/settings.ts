@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { clerkAuth } from '../middleware/auth.js';
-import { validateBody } from '../middleware/validation.js';
-import { UpdateSettingsRequestSchema } from '../schemas/backup.js';
-import * as userService from '../services/user.js';
+import { clerkAuth } from '../middleware/auth';
+import { validateBody } from '../middleware/validation';
+import { UpdateSettingsRequestSchema } from '../schemas/backup';
+import * as userService from '../services/user';
 
 const router = Router();
 

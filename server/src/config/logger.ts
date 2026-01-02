@@ -1,5 +1,5 @@
 import pino from 'pino';
-import { env } from './env.js';
+import { env } from './env';
 
 // List of keys that should never be logged (secrets, tokens, etc.)
 const SENSITIVE_KEYS = [

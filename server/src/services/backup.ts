@@ -1,11 +1,11 @@
 import { eq, and, desc, sql } from 'drizzle-orm';
-import { db } from '../db/index.js';
-import { backups, users, idempotencyKeys } from '../db/schema.js';
-import { logger } from '../config/logger.js';
-import { NotFoundError, ValidationError } from '../utils/errors.js';
+import { db } from '../db/index';
+import { backups, users, idempotencyKeys } from '../db/schema';
+import { logger } from '../config/logger';
+import { NotFoundError, ValidationError } from '../utils/errors';
 import { v4 as uuidv4 } from 'uuid';
-import { isValidIdempotencyKey } from '../utils/idempotency.js';
-import type { BackupStatus } from '../types/index.js';
+import { isValidIdempotencyKey } from '../utils/idempotency';
+import type { BackupStatus } from '../types/index';
 
 /**
  * Get user's total storage usage in bytes

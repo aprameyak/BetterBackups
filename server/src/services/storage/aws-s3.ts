@@ -1,7 +1,7 @@
 import { S3Client, PutObjectCommand, GetObjectCommand, DeleteObjectCommand, HeadObjectCommand, ListObjectsV2Command, CopyObjectCommand } from '@aws-sdk/client-s3';
-import type { StorageAdapterFactory, StorageAdapter, PutOptions, PutResult, GetOptions, GetResult, ListOptions, ListResult, ObjectMetadata, CopyOptions } from './base.js';
-import type { CloudCredentials } from '../../types/index.js';
-import { logger } from '../../config/logger.js';
+import type { StorageAdapterFactory, StorageAdapter, PutOptions, PutResult, GetOptions, GetResult, ListOptions, ListResult, ObjectMetadata, CopyOptions } from './base';
+import type { CloudCredentials } from '../../types/index';
+import { logger } from '../../config/logger';
 import { Readable } from 'stream';
 
 export class AwsS3Adapter implements StorageAdapter {

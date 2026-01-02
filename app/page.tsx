@@ -4,15 +4,15 @@ import { useState, useEffect } from 'react';
 import { useAuth, useUser } from '@clerk/nextjs';
 import { SignIn } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
-import Dashboard from '@/src/app/components/Dashboard';
-import Onboarding from '@/src/app/components/Onboarding';
-import Files from '@/src/app/components/Files';
-import Restore from '@/src/app/components/Restore';
-import Savings from '@/src/app/components/Savings';
-import Settings from '@/src/app/components/Settings';
-import Navigation from '@/src/app/components/Navigation';
-import { apiClient } from '@/src/lib/api';
-import { settingsService } from '@/src/lib/api-services';
+import Dashboard from './components/Dashboard';
+import Onboarding from './components/Onboarding';
+import Files from './components/Files';
+import Restore from './components/Restore';
+import Savings from './components/Savings';
+import Settings from './components/Settings';
+import Navigation from './components/Navigation';
+import { apiClient } from './lib/api';
+import { settingsService } from './lib/api-services';
 
 export default function Home() {
   const { isSignedIn, getToken } = useAuth();

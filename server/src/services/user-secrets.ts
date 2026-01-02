@@ -1,7 +1,7 @@
 import { eq, and } from 'drizzle-orm';
-import { db } from '../db/index.js';
-import { userSecrets } from '../db/schema.js';
-import { logger } from '../config/logger.js';
+import { db } from '../db/index';
+import { userSecrets } from '../db/schema';
+import { logger } from '../config/logger';
 import { v4 as uuidv4 } from 'uuid';
 
 /**

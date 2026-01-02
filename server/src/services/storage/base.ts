@@ -1,4 +1,4 @@
-import type { CloudCredentials } from '../../types/index.js';
+import type { CloudCredentials } from '../../types/index';
 
 /**
  * Core CRUD abstraction for cloud object storage

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TrendingDown, DollarSign, HardDrive } from 'lucide-react';
 import { Card } from './ui/card';
-import { apiClient } from '../../lib/api.js';
+import { apiClient } from '../lib/api';
 
 interface SavingsData {
   current: {

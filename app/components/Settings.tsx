@@ -3,7 +3,7 @@ import { Settings as SettingsIcon, Shield, Clock, HardDrive, ChevronRight } from
 import { Card } from './ui/card';
 import { Switch } from './ui/switch';
 import { Button } from './ui/button';
-import { settingsService, UserSettings } from '../../lib/api-services.js';
+import { settingsService, UserSettings } from "../lib/api-services"
 
 export default function Settings() {
   const [settings, setSettings] = useState<UserSettings | null>(null);

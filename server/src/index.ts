@@ -1,9 +1,9 @@
 import express from 'express';
 import compression from 'compression';
 import pinoHttp from 'pino-http';
-import { env } from './config/env.js';
-import { logger } from './config/logger.js';
-import { errorHandler } from './utils/errors.js';
+import { env } from './config/env';
+import { logger } from './config/logger';
+import { errorHandler } from './utils/errors';
 import {
   securityHeaders,
   corsMiddleware,
@@ -11,17 +11,17 @@ import {
   requestId,
   validateContentType,
   requestSizeLimit,
-} from './middleware/security.js';
+} from './middleware/security';
 
 // Routes
-import healthRouter from './routes/health.js';
-import onboardingRouter from './routes/onboarding.js';
-import dashboardRouter from './routes/dashboard.js';
-import backupsRouter from './routes/backups.js';
-import settingsRouter from './routes/settings.js';
-import savingsRouter from './routes/savings.js';
-import credentialsRouter from './routes/credentials.js';
-import storageRouter from './routes/storage.js';
+import healthRouter from './routes/health';
+import onboardingRouter from './routes/onboarding';
+import dashboardRouter from './routes/dashboard';
+import backupsRouter from './routes/backups';
+import settingsRouter from './routes/settings';
+import savingsRouter from './routes/savings';
+import credentialsRouter from './routes/credentials';
+import storageRouter from './routes/storage';
 
 const app = express();
 
@@ -90,7 +90,7 @@ const shutdown = async (signal: string) => {
     logger.info('HTTP server closed');
     
     // Close database connections
-    const { closeDatabase } = await import('./db/index.js');
+    const { closeDatabase } = await import('./db/index');
     await closeDatabase();
     
     process.exit(0);

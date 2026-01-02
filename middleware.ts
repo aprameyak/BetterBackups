@@ -4,9 +4,11 @@ const isPublicRoute = createRouteMatcher([
   '/',
   '/sign-in(.*)',
   '/sign-up(.*)',
+  '/api/health', // Health check is public
 ]);
 
 export default clerkMiddleware(async (auth, req) => {
+  // Don't protect public routes
   if (!isPublicRoute(req)) {
     await auth.protect();
   }

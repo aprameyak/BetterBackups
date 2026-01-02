@@ -1,5 +1,5 @@
-import type { PutOptions, GetOptions } from './storage/base.js';
-import type { CloudProvider, BudgetPreference } from '../types/index.js';
+import type { PutOptions, GetOptions } from './storage/base';
+import type { CloudProvider, BudgetPreference } from '../types/index';
 
 /**
  * Cost-aware policy engine
@@ -163,7 +163,7 @@ export class PolicyEngine {
     sizeGB: number,
     storageClass?: string
   ): Promise<number> {
-    const { getProviderPricing } = await import('./storage/index.js');
+    const { getProviderPricing } = await import('./storage/index');
 
     if (operation === 'storage') {
       return getProviderPricing(provider, storageClass) * sizeGB;

@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { FolderPlus, Clock, DollarSign, Check, Upload, X, Folder } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { onboardingService } from '../../lib/api-services.js';
-import type { Folder } from '../../lib/api-services.js';
+import { onboardingService } from "../lib/api-services"
+import type { Folder } from "../lib/api-services"
 
 interface OnboardingProps {
   onComplete: () => void;

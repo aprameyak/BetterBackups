@@ -1,10 +1,10 @@
-import type { CloudCredentials, CloudProvider } from '../../types/index.js';
-import type { StorageAdapter, StorageAdapterFactory } from './base.js';
-import { awsS3Factory } from './aws-s3.js';
-import { gcpStorageFactory } from './gcp.js';
-import { azureBlobFactory } from './azure.js';
-import { digitalOceanFactory, backblazeFactory, wasabiFactory } from './s3-compatible.js';
-import { logger } from '../../config/logger.js';
+import type { CloudCredentials, CloudProvider } from '../../types/index';
+import type { StorageAdapter, StorageAdapterFactory } from './base';
+import { awsS3Factory } from './aws-s3';
+import { gcpStorageFactory } from './gcp';
+import { azureBlobFactory } from './azure';
+import { digitalOceanFactory, backblazeFactory, wasabiFactory } from './s3-compatible';
+import { logger } from '../../config/logger';
 
 /**
  * Registry of storage adapter factories

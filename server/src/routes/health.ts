@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { checkDatabaseHealth } from '../db/index.js';
+import { checkDatabaseHealth } from '../db/index';
 
 const router = Router();
 

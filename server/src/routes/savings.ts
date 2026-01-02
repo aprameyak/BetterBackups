@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { clerkAuth } from '../middleware/auth.js';
-import * as backupService from '../services/backup.js';
-import * as userService from '../services/user.js';
+import { clerkAuth } from '../middleware/auth';
+import * as backupService from '../services/backup';
+import * as userService from '../services/user';
 
 const router = Router();
 

@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import { requireAuth } from '@clerk/express';
-import { env } from '../config/env.js';
-import { AppError } from '../utils/errors.js';
+import { env } from '../config/env';
+import { AppError } from '../utils/errors';
 
 /**
  * Extend Express Request to include authenticated user

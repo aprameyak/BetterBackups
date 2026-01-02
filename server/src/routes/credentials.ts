@@ -1,11 +1,11 @@
 import { Router } from 'express';
-import { clerkAuth } from '../middleware/auth.js';
-import { validateBody } from '../middleware/validation.js';
-import { CloudCredentialsSchema } from '../schemas/backup.js';
-import * as cloudCredentialsService from '../services/cloud-credentials.js';
-import * as userService from '../services/user.js';
-import { StorageManager } from '../services/storage-manager.js';
-import { logger } from '../config/logger.js';
+import { clerkAuth } from '../middleware/auth';
+import { validateBody } from '../middleware/validation';
+import { CloudCredentialsSchema } from '../schemas/backup';
+import * as cloudCredentialsService from '../services/cloud-credentials';
+import * as userService from '../services/user';
+import { StorageManager } from '../services/storage-manager';
+import { logger } from '../config/logger';
 
 const router = Router();
 

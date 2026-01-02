@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { ZodSchema, ZodError } from 'zod';
-import { ValidationError } from '../utils/errors.js';
+import { ValidationError } from '../utils/errors';
 
 /**
  * Validate request body against Zod schema

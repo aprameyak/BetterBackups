@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm';
-import { db } from '../db/index.js';
-import { users } from '../db/schema.js';
-import { logger } from '../config/logger.js';
-import { NotFoundError } from '../utils/errors.js';
+import { db } from '../db/index';
+import { users } from '../db/schema';
+import { logger } from '../config/logger';
+import { NotFoundError } from '../utils/errors';
 import { v4 as uuidv4 } from 'uuid';
-import type { BackupFrequency, BudgetPreference } from '../types/index.js';
+import type { BackupFrequency, BudgetPreference } from '../types/index';
 
 export interface UserSettings {
   frequency: BackupFrequency;

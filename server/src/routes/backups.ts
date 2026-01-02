@@ -1,16 +1,16 @@
 import { Router } from 'express';
-import { clerkAuth } from '../middleware/auth.js';
-import { validateBody, validateQuery, validateParams } from '../middleware/validation.js';
+import { clerkAuth } from '../middleware/auth';
+import { validateBody, validateQuery, validateParams } from '../middleware/validation';
 import {
   CreateBackupRequestSchema,
   ListBackupsQuerySchema,
   RestoreRequestSchema,
-} from '../schemas/backup.js';
+} from '../schemas/backup';
 import { z } from 'zod';
-import * as backupService from '../services/backup.js';
-import * as userService from '../services/user.js';
-import { logger } from '../config/logger.js';
-import { getIdempotencyKey } from '../utils/idempotency.js';
+import * as backupService from '../services/backup';
+import * as userService from '../services/user';
+import { logger } from '../config/logger';
+import { getIdempotencyKey } from '../utils/idempotency';
 
 const router = Router();
 

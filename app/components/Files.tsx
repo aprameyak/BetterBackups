@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Folder, Clock, Download } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
-import { backupsService, Backup } from '../../lib/api-services.js';
+import { backupsService, Backup } from "../lib/api-services"
 import { formatDistanceToNow } from 'date-fns';
 
 interface FilesProps {

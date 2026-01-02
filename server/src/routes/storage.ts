@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { clerkAuth } from '../middleware/auth.js';
-import { validateBody, validateParams, validateQuery } from '../middleware/validation.js';
+import { clerkAuth } from '../middleware/auth';
+import { validateBody, validateParams, validateQuery } from '../middleware/validation';
 import { z } from 'zod';
-import * as userService from '../services/user.js';
-import * as cloudCredentialsService from '../services/cloud-credentials.js';
-import { createStorageAdapter } from '../services/storage/index.js';
-import { CrudService } from '../services/storage/crud-service.js';
+import * as userService from '../services/user';
+import * as cloudCredentialsService from '../services/cloud-credentials';
+import { createStorageAdapter } from '../services/storage/index';
+import { CrudService } from '../services/storage/crud-service';
 import { Readable } from 'stream';
-import type { BudgetPreference } from '../types/index.js';
+import type { BudgetPreference } from '../types/index';
 
 const router = Router();
 

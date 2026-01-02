@@ -1,16 +1,27 @@
 import type { NextConfig } from 'next';
+import path from 'path';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  swcMinify: true,
-  // Enable experimental features if needed
+  // Serverless function configuration
   experimental: {
-    // Add any experimental features here
+    serverActions: {
+      bodySizeLimit: '10gb', // For large file uploads
+    },
   },
-  // Environment variables that should be available on the client
-  env: {
-    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
-    NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
+  webpack: (config, { isServer }) => {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@': path.resolve(__dirname),
+      '@/server': path.resolve(__dirname, 'server/src'),
+    };
+    
+    if (isServer) {
+      // For server-side, resolve .js to .ts
+      config.resolve.extensions = ['.ts', '.tsx', '.js', '.jsx', '.json'];
+    }
+    
+    return config;
   },
 };
 

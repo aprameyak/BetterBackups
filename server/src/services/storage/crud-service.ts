@@ -1,7 +1,7 @@
-import type { StorageAdapter } from './base.js';
-import type { CloudProvider, BudgetPreference } from '../../types/index.js';
-import { PolicyEngine } from '../policy-engine.js';
-import { logger } from '../../config/logger.js';
+import type { StorageAdapter } from './base';
+import type { CloudProvider, BudgetPreference } from '../../types/index';
+import { PolicyEngine } from '../policy-engine';
+import { logger } from '../../config/logger';
 
 /**
  * CRUD Service - High-level abstraction over object storage

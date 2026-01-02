@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, Clock, HardDrive, TrendingDown } from 'lucide-react';
 import { Card } from './ui/card';
-import { dashboardService, DashboardStats } from '../../lib/api-services.js';
+import { dashboardService, DashboardStats } from "../lib/api-services"
 import { formatDistanceToNow } from 'date-fns';
 
 export default function Dashboard() {

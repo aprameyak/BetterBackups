@@ -2,9 +2,9 @@ import { Request, Response, NextFunction } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
-import { env } from '../config/env.js';
-import { RateLimitError } from '../utils/errors.js';
-import { logger } from '../config/logger.js';
+import { env } from '../config/env';
+import { RateLimitError } from '../utils/errors';
+import { logger } from '../config/logger';
 
 /**
  * Security headers middleware

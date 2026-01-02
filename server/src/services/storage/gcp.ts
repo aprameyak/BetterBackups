@@ -1,7 +1,7 @@
 import { Storage } from '@google-cloud/storage';
-import type { CloudCredentials } from '../../types/index.js';
-import type { StorageAdapter, StorageAdapterFactory, PutOptions, PutResult, GetOptions, GetResult, ListOptions, ListResult, ObjectMetadata, CopyOptions } from './base.js';
-import { logger } from '../../config/logger.js';
+import type { CloudCredentials } from '../../types/index';
+import type { StorageAdapter, StorageAdapterFactory, PutOptions, PutResult, GetOptions, GetResult, ListOptions, ListResult, ObjectMetadata, CopyOptions } from './base';
+import { logger } from '../../config/logger';
 
 export class GcpStorageAdapter implements StorageAdapter {
   private storage: Storage;

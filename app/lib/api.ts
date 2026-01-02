@@ -1,4 +1,6 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001/api/v1';
+// Use relative URLs in production (same domain), absolute in dev
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 
+  (typeof window !== 'undefined' ? '/api/v1' : 'http://localhost:3001/api/v1');
 
 export interface ApiError {
   error: {

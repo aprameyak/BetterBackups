@@ -1,9 +1,9 @@
 import { and, eq } from 'drizzle-orm';
-import { db } from '../db/index.js';
-import { userSecrets } from '../db/schema.js';
-import { logger } from '../config/logger.js';
-import { encryptionService } from './encryption.js';
-import type { CloudCredentials, CloudProvider } from '../types/index.js';
+import { db } from '../db/index';
+import { userSecrets } from '../db/schema';
+import { logger } from '../config/logger';
+import { encryptionService } from './encryption';
+import type { CloudCredentials, CloudProvider } from '../types/index';
 import { v4 as uuidv4 } from 'uuid';
 
 /**
