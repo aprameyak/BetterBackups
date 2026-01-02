@@ -42,10 +42,10 @@ export async function createBackup(
       )
       .limit(1);
 
-    if (existing.length > 0 && existing[0].response) {
+    if (existing.length > 0 && existing[0].responseData) {
       logger.info({ userId, idempotencyKey }, 'Idempotent request - returning cached response');
       // Return the cached backup ID from response
-      const response = existing[0].response as { backupId?: string };
+      const response = existing[0].responseData as { backupId?: string };
       if (response.backupId) {
         const [backup] = await db.select().from(backups).where(eq(backups.id, response.backupId)).limit(1);
         if (backup) return backup;

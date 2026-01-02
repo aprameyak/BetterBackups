@@ -13,6 +13,14 @@ export function getIdempotencyKeyFromRequest(req: NextRequest): string | undefin
 }
 
 /**
+ * Validate idempotency key format (UUID)
+ */
+export function isValidIdempotencyKey(key: string): boolean {
+  const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  return uuidRegex.test(key);
+}
+
+/**
  * Check if idempotency key has been used
  */
 export async function checkIdempotencyKey(
@@ -22,7 +30,7 @@ export async function checkIdempotencyKey(
   const [existing] = await db
     .select()
     .from(idempotencyKeys)
-    .where(and(eq(idempotencyKeys.userId, userId), eq(idempotencyKeys.key, key)))
+    .where(and(eq(idempotencyKeys.userId, userId), eq(idempotencyKeys.idempotencyKey, key)))
     .limit(1);
 
   if (existing) {
@@ -43,7 +51,7 @@ export async function storeIdempotencyKey(
   await db.insert(idempotencyKeys).values({
     id: uuidv4(),
     userId,
-    key,
+    idempotencyKey: key,
     responseData: response,
     expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
   });

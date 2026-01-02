@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
-import { UpdateSettingsRequestSchema } from '@/server/schemas/backup';
-import * as userService from '@/server/services/user';
-import { handleApiError } from '@/server/utils/api-helpers';
+import { UpdateSettingsRequestSchema } from '@/lib/schemas/backup';
+import * as userService from '@/lib/services/user';
+import { handleApiError } from '@/lib/utils/api-helpers';
 
 export async function GET() {
   try {

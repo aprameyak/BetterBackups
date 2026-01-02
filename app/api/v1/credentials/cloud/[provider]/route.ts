@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
-import * as cloudCredentialsService from '@/server/services/cloud-credentials';
-import * as userService from '@/server/services/user';
-import { handleApiError } from '@/server/utils/api-helpers';
-import { logger } from '@/server/config/logger';
-import type { CloudProvider } from '@/server/types';
+import * as cloudCredentialsService from '@/lib/services/cloud-credentials';
+import * as userService from '@/lib/services/user';
+import { handleApiError } from '@/lib/utils/api-helpers';
+import { logger } from '@/lib/config/logger';
+import type { CloudProvider } from '@/lib/types';
 
 export async function GET(
   req: NextRequest,

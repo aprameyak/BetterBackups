@@ -25,17 +25,17 @@ export class ApiClient {
     endpoint: string,
     options: RequestInit = {}
   ): Promise<T> {
-    const url = `${this.baseUrl}${endpoint}`;
-    const token = this.getToken ? await this.getToken() : null;
+        const url = `${this.baseUrl}${endpoint}`;
+        const token = this.getToken ? await this.getToken() : null;
 
-    const headers: HeadersInit = {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    };
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json',
+          ...(options.headers as Record<string, string>),
+        };
 
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
+        if (token) {
+          headers['Authorization'] = `Bearer ${token}`;
+        }
 
     const response = await fetch(url, {
       ...options,

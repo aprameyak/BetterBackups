@@ -9,11 +9,19 @@ const nextConfig: NextConfig = {
       bodySizeLimit: '10gb', // For large file uploads
     },
   },
+  // Configure Turbopack for Next.js 16+
+  turbopack: {
+    resolveAlias: {
+      '@': path.resolve(__dirname),
+      '@/lib': path.resolve(__dirname, 'lib'),
+    },
+  },
+  // Keep webpack config for compatibility
   webpack: (config, { isServer }) => {
     config.resolve.alias = {
       ...config.resolve.alias,
       '@': path.resolve(__dirname),
-      '@/server': path.resolve(__dirname, 'server/src'),
+      '@/lib': path.resolve(__dirname, 'lib'),
     };
     
     if (isServer) {

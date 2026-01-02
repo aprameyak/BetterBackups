@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
-import { CreateBackupRequestSchema, ListBackupsQuerySchema } from '@/server/schemas/backup';
-import * as backupService from '@/server/services/backup';
-import * as userService from '@/server/services/user';
-import { handleApiError } from '@/server/utils/api-helpers';
-import { getIdempotencyKeyFromRequest } from '@/server/utils/idempotency';
+import { CreateBackupRequestSchema, ListBackupsQuerySchema } from '@/lib/schemas/backup';
+import * as backupService from '@/lib/services/backup';
+import * as userService from '@/lib/services/user';
+import { handleApiError } from '@/lib/utils/api-helpers';
+import { getIdempotencyKeyFromRequest } from '@/lib/utils/idempotency';
 
 export async function GET(req: NextRequest) {
   try {

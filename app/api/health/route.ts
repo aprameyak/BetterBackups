@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { checkDatabaseHealth } from '@/server/src/db/index';
+import { checkDatabaseHealth } from '@/lib/db/index';
 
 export async function GET() {
   const dbHealthy = await checkDatabaseHealth();

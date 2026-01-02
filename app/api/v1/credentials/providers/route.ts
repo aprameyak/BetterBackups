@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
-import { StorageManager } from '@/server/services/storage-manager';
-import { handleApiError } from '@/server/utils/api-helpers';
+import { StorageManager } from '@/lib/services/storage-manager';
+import { handleApiError } from '@/lib/utils/api-helpers';
 
 export async function GET() {
   try {

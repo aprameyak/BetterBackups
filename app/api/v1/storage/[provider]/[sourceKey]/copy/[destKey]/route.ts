@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { z } from 'zod';
-import * as userService from '@/server/services/user';
-import * as cloudCredentialsService from '@/server/services/cloud-credentials';
-import { createStorageAdapter } from '@/server/services/storage/index';
-import { CrudService } from '@/server/services/storage/crud-service';
-import { handleApiError } from '@/server/utils/api-helpers';
-import type { BudgetPreference, CloudProvider } from '@/server/types';
+import * as userService from '@/lib/services/user';
+import * as cloudCredentialsService from '@/lib/services/cloud-credentials';
+import { createStorageAdapter } from '@/lib/services/storage/index';
+import { CrudService } from '@/lib/services/storage/crud-service';
+import { handleApiError } from '@/lib/utils/api-helpers';
+import type { BudgetPreference, CloudProvider } from '@/lib/types';
 
 export async function POST(
   req: NextRequest,

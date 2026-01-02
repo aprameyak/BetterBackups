@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@clerk/nextjs/server';
 import { z } from 'zod';
-import { RestoreRequestSchema } from '@/server/schemas/backup';
-import * as backupService from '@/server/services/backup';
-import * as userService from '@/server/services/user';
-import { handleApiError } from '@/server/utils/api-helpers';
-import { getIdempotencyKeyFromRequest } from '@/server/utils/idempotency';
-import { logger } from '@/server/config/logger';
+import { RestoreRequestSchema } from '@/lib/schemas/backup';
+import * as backupService from '@/lib/services/backup';
+import * as userService from '@/lib/services/user';
+import { handleApiError } from '@/lib/utils/api-helpers';
+import { getIdempotencyKeyFromRequest } from '@/lib/utils/idempotency';
+import { logger } from '@/lib/config/logger';
 
 export async function POST(
   req: NextRequest,

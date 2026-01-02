@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FolderPlus, Clock, DollarSign, Check, Upload, X, Folder } from 'lucide-react';
+import { FolderPlus, Clock, DollarSign, Check, Upload, X, Folder as FolderIcon } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { onboardingService } from "../lib/api-services"
@@ -193,7 +193,7 @@ export default function Onboarding({ onComplete }: OnboardingProps) {
                     >
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
-                          <Folder className="w-5 h-5 text-blue-600" />
+                          <FolderIcon className="w-5 h-5 text-blue-600" />
                         </div>
                         <div>
                           <div>{folder.name}</div>

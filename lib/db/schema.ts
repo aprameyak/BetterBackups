@@ -88,13 +88,15 @@ export const userSecrets = pgTable('user_secrets', {
 export const idempotencyKeys = pgTable('idempotency_keys', {
   id: uuid('id').primaryKey(),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  idempotencyKey: varchar('idempotency_key', { length: 255 }).notNull(),
   operation: varchar('operation', { length: 50 }).notNull(), // e.g., 'create_backup', 'restore'
-  response: jsonb('response'),
+  responseData: jsonb('response_data'),
   statusCode: integer('status_code'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   expiresAt: timestamp('expires_at').notNull(),
 }, (table) => ({
   userIdIdx: index('idempotency_keys_user_id_idx').on(table.userId),
   operationIdx: index('idempotency_keys_operation_idx').on(table.operation),
+  idempotencyKeyIdx: index('idempotency_keys_key_idx').on(table.idempotencyKey),
 }));
 
