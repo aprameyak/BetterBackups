@@ -51,7 +51,7 @@ export const rateLimiter = rateLimit({
   message: 'Too many requests from this IP, please try again later.',
   standardHeaders: true,
   legacyHeaders: false,
-  handler: (req: Request, res: Response) => {
+  handler: (_req: Request, _res: Response) => {
     throw new RateLimitError('Rate limit exceeded. Please try again later.');
   },
   // Skip rate limiting for certain paths
@@ -70,7 +70,7 @@ export const strictRateLimiter = rateLimit({
   message: 'Too many requests to this sensitive endpoint',
   standardHeaders: true,
   legacyHeaders: false,
-  handler: (req: Request, res: Response) => {
+  handler: (_req: Request, _res: Response) => {
     throw new RateLimitError('Rate limit exceeded for this endpoint.');
   },
 });

@@ -11,6 +11,11 @@ export const BackupFrequencySchema = z.enum(['daily', 'weekly', 'realtime']);
 export const BudgetPreferenceSchema = z.enum(['cheapest', 'balanced', 'fastest']);
 
 /**
+ * Cloud provider options
+ */
+export const CloudProviderSchema = z.enum(['aws', 'gcp', 'azure', 'digitalocean', 'backblaze', 'wasabi']);
+
+/**
  * Folder selection schema
  */
 export const FolderSchema = z.object({
@@ -27,6 +32,27 @@ export const OnboardingRequestSchema = z.object({
   frequency: BackupFrequencySchema,
   budgetPreference: BudgetPreferenceSchema,
 });
+
+/**
+ * Cloud credentials schema - flexible for different providers
+ */
+export const CloudCredentialsSchema = z.object({
+  provider: CloudProviderSchema,
+  // AWS S3
+  accessKeyId: z.string().optional(),
+  secretAccessKey: z.string().optional(),
+  region: z.string().optional(),
+  bucket: z.string().optional(),
+  // GCP
+  serviceAccountKey: z.string().optional(),
+  projectId: z.string().optional(),
+  // Azure
+  accountName: z.string().optional(),
+  accountKey: z.string().optional(),
+  containerName: z.string().optional(),
+  // Generic
+  endpoint: z.string().optional(),
+}).passthrough(); // Allow additional provider-specific fields
 
 /**
  * Backup status schema
@@ -93,4 +119,3 @@ export const ListBackupsQuerySchema = PaginationSchema.extend({
   status: BackupStatusSchema.optional(),
   folderName: z.string().optional(),
 });
-

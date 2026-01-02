@@ -89,7 +89,7 @@ export function errorHandler(
   error: Error,
   req: any,
   res: any,
-  next: any
+  _next: any
 ): void {
   // Log error
   if (error instanceof AppError && error.isOperational) {

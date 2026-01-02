@@ -53,16 +53,13 @@ export async function createBackup(
     }
   }
 
-  // Check storage limit
+  // Check user exists
   const user = await db.select().from(users).where(eq(users.id, userId)).limit(1);
   if (user.length === 0) {
     throw new NotFoundError('User', userId);
   }
 
-  const currentUsage = await getUserStorageUsage(userId);
-  const storageLimitBytes = user[0].storageLimitGB * 1024 * 1024 * 1024;
-
-  // Note: We don't check here since we don't know the size yet
+  // Note: We don't check storage limit here since we don't know the size yet
   // This will be checked when the backup actually completes
 
   // Create backup record

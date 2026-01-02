@@ -12,12 +12,6 @@ const envSchema = z.object({
   CLERK_PUBLISHABLE_KEY: z.string().min(1, 'CLERK_PUBLISHABLE_KEY is required'),
   CLERK_WEBHOOK_SECRET: z.string().optional(),
   
-  // AWS KMS Configuration
-  AWS_REGION: z.string().default('us-east-1'),
-  AWS_ACCESS_KEY_ID: z.string().optional(),
-  AWS_SECRET_ACCESS_KEY: z.string().optional(),
-  AWS_KMS_KEY_ID: z.string().optional(), // Optional - can use default key per user
-  
   // Database Configuration
   DATABASE_URL: z.string().url('DATABASE_URL must be a valid URL'),
   
@@ -27,6 +21,8 @@ const envSchema = z.object({
   
   // Security Configuration
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  // Master encryption key for encrypting user-provided cloud credentials
+  ENCRYPTION_KEY: z.string().min(32, 'ENCRYPTION_KEY must be at least 32 characters'),
   RATE_LIMIT_WINDOW_MS: z.string().transform(Number).pipe(z.number().int().positive()).default('900000'),
   RATE_LIMIT_MAX_REQUESTS: z.string().transform(Number).pipe(z.number().int().positive()).default('100'),
   
@@ -55,4 +51,3 @@ try {
 
 export { env };
 export type { Env };
-

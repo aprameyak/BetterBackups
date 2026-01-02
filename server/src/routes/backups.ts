@@ -9,6 +9,7 @@ import {
 import { z } from 'zod';
 import * as backupService from '../services/backup.js';
 import * as userService from '../services/user.js';
+import { logger } from '../config/logger.js';
 import { getIdempotencyKey } from '../utils/idempotency.js';
 
 const router = Router();
@@ -20,17 +21,20 @@ const router = Router();
 router.get(
   '/',
   clerkAuth,
-  validateQuery(ListBackupsQuerySchema),
+  validateQuery(ListBackupsQuerySchema as any),
   async (req, res, next) => {
     try {
       const userId = req.auth!.userId;
       const user = await userService.getUserByClerkId(userId);
       
+      // After validateQuery, req.query is already transformed by Zod
+      const query = req.query as unknown as { page: number; limit: number; status?: string; folderName?: string };
+      
       const result = await backupService.listBackups(user.id, {
-        page: typeof req.query.page === 'string' ? parseInt(req.query.page, 10) : req.query.page as number,
-        limit: typeof req.query.limit === 'string' ? parseInt(req.query.limit, 10) : req.query.limit as number,
-        status: req.query.status as any,
-        folderName: typeof req.query.folderName === 'string' ? req.query.folderName : undefined,
+        page: query.page || 1,
+        limit: query.limit || 20,
+        status: query.status as any,
+        folderName: query.folderName,
       });
 
       res.json({

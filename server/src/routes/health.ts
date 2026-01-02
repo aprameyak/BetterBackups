@@ -7,7 +7,7 @@ const router = Router();
  * GET /health
  * Health check endpoint
  */
-router.get('/', async (req, res) => {
+router.get('/', async (_req, res) => {
   const dbHealthy = await checkDatabaseHealth();
 
   const status = dbHealthy ? 200 : 503;

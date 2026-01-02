@@ -63,13 +63,15 @@ export const restores = pgTable('restores', {
 
 /**
  * User secrets table - stores encrypted API keys and secrets
- * Note: Actual secrets are stored in AWS Secrets Manager, this is just metadata
+ * Encrypted values are stored here (encrypted with system KMS)
+ * User-provided AWS credentials are stored here encrypted
  */
 export const userSecrets = pgTable('user_secrets', {
   id: uuid('id').primaryKey().defaultRandom(),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
   secretName: varchar('secret_name', { length: 255 }).notNull(),
-  secretType: varchar('secret_type', { length: 50 }).notNull(), // e.g., 'cloud_provider_api_key'
+  secretType: varchar('secret_type', { length: 50 }).notNull(), // e.g., 'aws_credentials', 'cloud_provider_api_key'
+  encryptedValue: text('encrypted_value').notNull(), // Encrypted with system KMS
   cloudProvider: varchar('cloud_provider', { length: 50 }),
   isActive: boolean('is_active').notNull().default(true),
   createdAt: timestamp('created_at').notNull().defaultNow(),

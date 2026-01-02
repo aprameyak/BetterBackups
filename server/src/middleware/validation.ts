@@ -1,12 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
-import { z, ZodSchema, ZodError } from 'zod';
+import { ZodSchema, ZodError } from 'zod';
 import { ValidationError } from '../utils/errors.js';
 
 /**
  * Validate request body against Zod schema
  */
 export function validateBody<T>(schema: ZodSchema<T>) {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       req.body = schema.parse(req.body);
       next();
@@ -29,7 +29,7 @@ export function validateBody<T>(schema: ZodSchema<T>) {
  * Validate request query parameters against Zod schema
  */
 export function validateQuery<T>(schema: ZodSchema<T>) {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       req.query = schema.parse(req.query) as any;
       next();
@@ -52,7 +52,7 @@ export function validateQuery<T>(schema: ZodSchema<T>) {
  * Validate request path parameters against Zod schema
  */
 export function validateParams<T>(schema: ZodSchema<T>) {
-  return (req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, _res: Response, next: NextFunction): void => {
     try {
       req.params = schema.parse(req.params) as any;
       next();

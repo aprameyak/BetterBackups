@@ -20,6 +20,7 @@ import dashboardRouter from './routes/dashboard.js';
 import backupsRouter from './routes/backups.js';
 import settingsRouter from './routes/settings.js';
 import savingsRouter from './routes/savings.js';
+import credentialsRouter from './routes/credentials.js';
 
 const app = express();
 
@@ -46,6 +47,7 @@ app.use(`${env.API_PREFIX}/${env.API_VERSION}/dashboard`, dashboardRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/backups`, backupsRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/settings`, settingsRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/savings`, savingsRouter);
+app.use(`${env.API_PREFIX}/${env.API_VERSION}/credentials`, credentialsRouter);
 
 // Error handling (must be last)
 app.use(errorHandler);
