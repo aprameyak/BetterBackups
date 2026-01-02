@@ -4,6 +4,7 @@ import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import { env } from '../config/env.js';
 import { RateLimitError } from '../utils/errors.js';
+import { logger } from '../config/logger.js';
 
 /**
  * Security headers middleware
@@ -29,12 +30,26 @@ export const securityHeaders = helmet({
  */
 export const corsMiddleware = cors({
   origin: (origin, callback) => {
-    // In production, validate against allowed origins
+    // In development, allow all origins
     if (env.NODE_ENV === 'development' || !origin) {
       callback(null, true);
-    } else {
-      // TODO: Add allowed origins from env
+      return;
+    }
+
+    // In production, validate against allowed origins
+    const allowedOrigins = env.ALLOWED_ORIGINS?.split(',').map(o => o.trim()) || [];
+    
+    if (allowedOrigins.length === 0) {
+      logger.warn('No ALLOWED_ORIGINS configured in production - allowing all origins (not recommended)');
       callback(null, true);
+      return;
+    }
+
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      logger.warn({ origin, allowedOrigins }, 'CORS: Origin not allowed');
+      callback(new Error('Not allowed by CORS'));
     }
   },
   credentials: true,
@@ -91,12 +106,18 @@ export function requestId(req: Request, res: Response, next: NextFunction): void
 
 /**
  * Validate content type
+ * Skips validation for storage routes (which use raw binary data)
  */
 export function validateContentType(
   req: Request,
   res: Response,
   next: NextFunction
 ): void {
+  // Skip validation for storage routes (they use raw body parser)
+  if (req.path.startsWith('/api/v1/storage')) {
+    return next();
+  }
+
   if (['POST', 'PUT', 'PATCH'].includes(req.method)) {
     const contentType = req.headers['content-type'];
     if (!contentType || !contentType.includes('application/json')) {
