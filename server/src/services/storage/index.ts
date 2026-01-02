@@ -37,26 +37,15 @@ export function createStorageAdapter(credentials: CloudCredentials): StorageAdap
 }
 
 /**
- * Get pricing for a provider
+ * Get pricing for a provider and storage class
  */
-export function getProviderPricing(provider: CloudProvider): number {
+export function getProviderPricing(provider: CloudProvider, storageClass: string = 'STANDARD'): number {
   const factory = adapterFactories.get(provider);
   if (!factory) {
     throw new Error(`Unsupported cloud provider: ${provider}`);
   }
   
-  // Create a dummy adapter to get pricing (or store pricing separately)
-  // For now, return default pricing
-  const pricingMap: Record<CloudProvider, number> = {
-    aws: 0.023,
-    gcp: 0.020,
-    azure: 0.018,
-    digitalocean: 0.020,
-    backblaze: 0.005,
-    wasabi: 0.006,
-  };
-  
-  return pricingMap[provider] || 0.020;
+  return factory.getPricingPerGB(storageClass);
 }
 
 /**
@@ -64,6 +53,17 @@ export function getProviderPricing(provider: CloudProvider): number {
  */
 export function getSupportedProviders(): CloudProvider[] {
   return Array.from(adapterFactories.keys());
+}
+
+/**
+ * Get supported storage classes for a provider
+ */
+export function getSupportedStorageClasses(provider: CloudProvider): string[] {
+  const factory = adapterFactories.get(provider);
+  if (!factory) {
+    throw new Error(`Unsupported cloud provider: ${provider}`);
+  }
+  return factory.getSupportedStorageClasses();
 }
 
 /**

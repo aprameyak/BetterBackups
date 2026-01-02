@@ -1,76 +1,102 @@
 import type { CloudCredentials } from '../../types/index.js';
 
 /**
- * Storage adapter interface for cloud storage providers
+ * Core CRUD abstraction for cloud object storage
+ * All cloud operations reduce to these four primitives
  */
 export interface StorageAdapter {
   /**
-   * Upload a file to cloud storage
+   * PUT - Upload/Store an object
    */
-  uploadFile(
-    filePath: string,
-    remotePath: string,
-    options?: UploadOptions
-  ): Promise<UploadResult>;
+  put(
+    key: string,
+    body: Buffer | ReadableStream,
+    options?: PutOptions
+  ): Promise<PutResult>;
 
   /**
-   * Download a file from cloud storage
+   * GET - Retrieve an object
    */
-  downloadFile(
-    remotePath: string,
-    localPath: string
-  ): Promise<void>;
+  get(key: string, options?: GetOptions): Promise<GetResult>;
 
   /**
-   * Delete a file from cloud storage
+   * LIST - List objects with optional prefix/filter
    */
-  deleteFile(remotePath: string): Promise<void>;
+  list(options?: ListOptions): Promise<ListResult>;
 
   /**
-   * List files in a directory/prefix
+   * DELETE - Remove an object
    */
-  listFiles(prefix: string): Promise<FileInfo[]>;
+  delete(key: string): Promise<void>;
 
   /**
-   * Get file metadata
+   * HEAD - Get object metadata without downloading
    */
-  getFileInfo(remotePath: string): Promise<FileInfo>;
+  head(key: string): Promise<ObjectMetadata>;
 
   /**
-   * Check if file exists
+   * COPY - Server-side copy (when supported)
    */
-  fileExists(remotePath: string): Promise<boolean>;
-
-  /**
-   * Get storage pricing per GB/month
-   */
-  getPricingPerGB(): number;
-
-  /**
-   * Get provider name
-   */
-  getProviderName(): string;
+  copy(sourceKey: string, destKey: string, options?: CopyOptions): Promise<void>;
 }
 
-export interface UploadOptions {
+export interface PutOptions {
   contentType?: string;
   metadata?: Record<string, string>;
+  storageClass?: string; // e.g., 'STANDARD', 'STANDARD_IA', 'GLACIER', etc.
   encryption?: boolean;
+  cacheControl?: string;
 }
 
-export interface UploadResult {
-  remotePath: string;
+export interface PutResult {
+  key: string;
   size: number;
   etag?: string;
-  url?: string;
+  storageClass?: string;
 }
 
-export interface FileInfo {
-  path: string;
+export interface GetOptions {
+  range?: { start: number; end: number }; // For partial downloads
+  stream?: boolean; // Return stream instead of buffer
+}
+
+export interface GetResult {
+  key: string;
+  body: Buffer | ReadableStream;
+  size: number;
+  contentType?: string;
+  etag?: string;
+  lastModified: Date;
+  metadata?: Record<string, string>;
+}
+
+export interface ListOptions {
+  prefix?: string;
+  maxKeys?: number;
+  continuationToken?: string;
+  delimiter?: string;
+}
+
+export interface ListResult {
+  objects: ObjectMetadata[];
+  isTruncated: boolean;
+  nextContinuationToken?: string;
+  commonPrefixes?: string[];
+}
+
+export interface ObjectMetadata {
+  key: string;
   size: number;
   lastModified: Date;
   etag?: string;
   contentType?: string;
+  storageClass?: string;
+  metadata?: Record<string, string>;
+}
+
+export interface CopyOptions {
+  storageClass?: string;
+  metadata?: Record<string, string>;
 }
 
 /**
@@ -79,5 +105,6 @@ export interface FileInfo {
 export interface StorageAdapterFactory {
   create(credentials: CloudCredentials): StorageAdapter;
   getProviderName(): string;
+  getSupportedStorageClasses(): string[];
+  getPricingPerGB(storageClass: string): number;
 }
-

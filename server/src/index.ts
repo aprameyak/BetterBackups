@@ -21,6 +21,7 @@ import backupsRouter from './routes/backups.js';
 import settingsRouter from './routes/settings.js';
 import savingsRouter from './routes/savings.js';
 import credentialsRouter from './routes/credentials.js';
+import storageRouter from './routes/storage.js';
 
 const app = express();
 
@@ -33,6 +34,11 @@ app.use(requestId);
 app.use(compression());
 app.use(securityHeaders);
 app.use(corsMiddleware);
+
+// Raw body parser for storage routes (binary data)
+app.use(`${env.API_PREFIX}/${env.API_VERSION}/storage`, express.raw({ type: '*/*', limit: '10gb' }));
+
+// JSON parser for other routes
 app.use(express.json({ limit: '10mb' }));
 app.use(validateContentType);
 app.use(requestSizeLimit);
@@ -48,6 +54,7 @@ app.use(`${env.API_PREFIX}/${env.API_VERSION}/backups`, backupsRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/settings`, settingsRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/savings`, savingsRouter);
 app.use(`${env.API_PREFIX}/${env.API_VERSION}/credentials`, credentialsRouter);
+app.use(`${env.API_PREFIX}/${env.API_VERSION}/storage`, storageRouter);
 
 // Error handling (must be last)
 app.use(errorHandler);
