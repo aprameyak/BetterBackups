@@ -46,13 +46,16 @@ export async function checkIdempotencyKey(
 export async function storeIdempotencyKey(
   userId: string,
   key: string,
+  operation: string,
   response: any
 ): Promise<void> {
   await db.insert(idempotencyKeys).values({
     id: uuidv4(),
     userId,
     idempotencyKey: key,
-    responseData: response,
+    operation,
+    responseData: response as any,
+    statusCode: 200,
     expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
   });
 }

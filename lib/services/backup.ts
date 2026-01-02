@@ -80,10 +80,11 @@ export async function createBackup(
   // Store idempotency key if provided
   if (idempotencyKey && isValidIdempotencyKey(idempotencyKey)) {
     await db.insert(idempotencyKeys).values({
-      id: idempotencyKey,
+      id: uuidv4(),
       userId,
+      idempotencyKey: idempotencyKey,
       operation: 'create_backup',
-      response: { backupId },
+      responseData: { backupId: backup.id } as any,
       statusCode: 201,
       expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
     });
