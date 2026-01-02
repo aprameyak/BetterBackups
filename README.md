@@ -25,7 +25,8 @@ User Intent (store/retrieve data cheaply)
 ## Tech Stack
 
 **Frontend:**
-- React + Vite
+- Next.js 15 (App Router)
+- React 18
 - TypeScript
 - Tailwind CSS
 - Clerk (Authentication)
@@ -65,9 +66,10 @@ npm run dev
 
 ## Environment Variables
 
-See `PRODUCTION_STATUS.md` for detailed configuration.
+**Frontend Required:**
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` - Clerk authentication (public key)
 
-**Required:**
+**Backend Required:**
 - `CLERK_SECRET_KEY` - Clerk authentication
 - `CLERK_PUBLISHABLE_KEY` - Clerk authentication
 - `DATABASE_URL` - PostgreSQL connection string
@@ -125,11 +127,6 @@ See `PRODUCTION_STATUS.md` for detailed analysis.
 
 **Estimated Time to Production: 2-3 days**
 
-## Documentation
-
-- `PRODUCTION_STATUS.md` - Detailed production readiness analysis
-- `MULTI_CLOUD_SUPPORT.md` - Multi-cloud architecture documentation
-- `PRODUCTION_READINESS.md` - Quick checklist
 
 ## License
 
