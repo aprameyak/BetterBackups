@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, Clock, HardDrive, TrendingDown } from 'lucide-react';
 import { Card } from './ui/card';
-import { dashboardService, DashboardStats } from "../lib/api-services"
+import { dashboardService, savingsService, DashboardStats, SavingsData } from "../lib/api-services"
 import { formatDistanceToNow } from 'date-fns';
 
 export default function Dashboard() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [savings, setSavings] = useState<SavingsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    dashboardService
-      .getStats()
-      .then((data) => {
-        setStats(data);
+    Promise.all([
+      dashboardService.getStats(),
+      savingsService.get()
+    ])
+      .then(([statsData, savingsData]) => {
+        setStats(statsData);
+        setSavings(savingsData);
         setLoading(false);
       })
       .catch((err) => {
@@ -100,12 +104,14 @@ export default function Dashboard() {
           </div>
         </Card>
 
-        {/* Money Saved - Placeholder for now */}
+        {/* Money Saved */}
         <Card className="p-6 rounded-3xl border-gray-200 hover:shadow-lg transition-shadow sm:col-span-2 lg:col-span-1">
           <div className="flex items-start justify-between">
             <div>
               <div className="text-gray-600 mb-2">You're saving</div>
-              <div className="text-3xl sm:text-4xl">$8.40</div>
+              <div className="text-3xl sm:text-4xl">
+                ${savings?.savings.monthly || '0.00'}
+              </div>
               <div className="text-gray-500 mt-1">per month</div>
             </div>
             <div className="w-12 h-12 rounded-2xl bg-purple-100 flex items-center justify-center">
@@ -126,7 +132,7 @@ export default function Dashboard() {
               const backupTime = backup.lastBackupAt
                 ? formatDistanceToNow(new Date(backup.lastBackupAt), { addSuffix: true })
                 : 'Never';
-              
+
               return (
                 <div
                   key={backup.id}

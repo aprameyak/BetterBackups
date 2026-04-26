@@ -1,22 +1,8 @@
 import { useEffect, useState } from 'react';
 import { TrendingDown, DollarSign, HardDrive } from 'lucide-react';
 import { Card } from './ui/card';
-import { apiClient } from '../lib/api';
 
-interface SavingsData {
-  current: {
-    monthly: string;
-    storageGB: string;
-  };
-  typical: {
-    monthly: string;
-  };
-  savings: {
-    monthly: string;
-    total: string;
-    percentage: number;
-  };
-}
+import { savingsService, SavingsData } from "../lib/api-services"
 
 export default function Savings() {
   const [savings, setSavings] = useState<SavingsData | null>(null);
@@ -24,10 +10,10 @@ export default function Savings() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    apiClient
-      .get<{ data: SavingsData }>('/savings')
-      .then((response) => {
-        setSavings(response.data);
+    savingsService
+      .get()
+      .then((data) => {
+        setSavings(data);
         setLoading(false);
       })
       .catch((err) => {
@@ -100,7 +86,7 @@ export default function Savings() {
       {/* Comparison */}
       <Card className="p-6 rounded-3xl border-gray-200">
         <h2 className="mb-6">How we compare</h2>
-        
+
         <div className="space-y-4">
           <div>
             <div className="flex items-center justify-between mb-2">
@@ -136,7 +122,7 @@ export default function Savings() {
       {/* Storage Details */}
       <Card className="p-6 rounded-3xl border-gray-200">
         <h2 className="mb-6">What you're backing up</h2>
-        
+
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

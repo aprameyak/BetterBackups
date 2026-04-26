@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "FreePack",
+    "slug": "freepack",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.freepack.app",
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "FreePack reads your camera roll to back up your photos. No photos leave your device without your permission.",
+        "NSUserNotificationsUsageDescription": "FreePack sends a daily summary of your backup status."
+      }
+    },
+    "android": {
+      "package": "com.freepack.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "FreePack reads your camera roll to back up your photos.",
+          "savePhotosPermission": "Allow FreePack to save photos.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      ["expo-notifications", { "color": "#6366f1" }]
+    ],
+    "scheme": "freepack"
+  }
+}

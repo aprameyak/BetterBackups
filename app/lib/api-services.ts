@@ -127,3 +127,25 @@ export const settingsService = {
   },
 };
 
+export interface SavingsData {
+  current: {
+    monthly: string;
+    storageGB: string;
+  };
+  typical: {
+    monthly: string;
+  };
+  savings: {
+    monthly: string;
+    total: string;
+    percentage: number;
+  };
+}
+
+export const savingsService = {
+  async get(): Promise<SavingsData> {
+    const response = await apiClient.get<{ data: SavingsData }>('/savings');
+    return response.data;
+  },
+};
+
