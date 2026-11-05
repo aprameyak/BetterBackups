@@ -6,19 +6,18 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.freepack.app",
       "infoPlist": {
         "CFBundleURLTypes": [
           {
-            "CFBundleURLSchemes": ["com.googleusercontent.apps.YOUR_GOOGLE_CLIENT_ID"]
+            "CFBundleURLSchemes": [
+              "com.googleusercontent.apps.YOUR_GOOGLE_CLIENT_ID"
+            ]
           }
         ],
         "NSPhotoLibraryUsageDescription": "FreePack reads your camera roll to back up your photos. No photos leave your device without your permission.",
@@ -30,8 +29,15 @@
       "intentFilters": [
         {
           "action": "VIEW",
-          "data": [{ "scheme": "com.googleusercontent.apps.YOUR_GOOGLE_CLIENT_ID" }],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "data": [
+            {
+              "scheme": "com.googleusercontent.apps.YOUR_GOOGLE_CLIENT_ID"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ],
       "adaptiveIcon": {
@@ -52,7 +58,20 @@
           "isAccessMediaLocationEnabled": true
         }
       ],
-      ["expo-notifications", { "color": "#6366f1" }]
+      [
+        "expo-notifications",
+        {
+          "color": "#6366f1"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
     ],
     "scheme": "freepack"
   }

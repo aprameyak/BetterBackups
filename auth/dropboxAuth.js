@@ -2,7 +2,7 @@
 //   EXPO_PUBLIC_DROPBOX_APP_KEY — Dropbox app key (not secret; PKCE flow)
 import * as AuthSession from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 WebBrowser.maybeCompleteAuthSession();
 

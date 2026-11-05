@@ -4,7 +4,7 @@
 //   com.googleusercontent.apps.{CLIENT_ID}:/oauth2redirect
 import * as AuthSession from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 WebBrowser.maybeCompleteAuthSession();
 

@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import * as MediaLibrary from 'expo-media-library';
+import * as MediaLibrary from 'expo-media-library/legacy';
 import { useAppContext } from '../context/AppContext';
 import { useAccounts } from './useAccounts';
 import { isDuplicate, computeSharpness } from '../lib/dedup';
